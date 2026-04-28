@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cyberpunk Cityscape Story</title>
+    <style>
+        /* --- BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: #050508;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        /* --- BACKGROUND & ATMOSPHERE --- */
+        .sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #120428 0%, #050508 50%, #0a0a1a 100%);
+            z-index: 1;
+        }
+
+        /* Stars / Rain overlay */
+        .particles {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(circle, #0ff 1px, transparent 1px),
+                radial-gradient(circle, #f0f 1px, transparent 1px);
+            background-size: 50px 50px, 70px 70px;
+            background-position: 0 0, 25px 25px;
+            opacity: 0.15;
+            animation: rain 10s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes rain {
+            from { background-position: 0 0, 25px 25px; }
+            to { background-position: 50px 100vh, 95px 100vh; }
+        }
+
+        /* --- CSS ART CITYSCAPE (BUILDINGS) --- */
+        .cityscape {
+            position: absolute;
+            bottom: 20%;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            z-index: 3;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+        }
+
+        .building {
+            background: #020205;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.1);
+        }
+
+        /* Building Windows Pattern */
+        .windows-cyan {
+            background-image: radial-gradient(#0ff 1px, transparent 2px);
+            background-size: 10px 15px;
+        }
+        
+        .windows-magenta {
+            background-image: radial-gradient(#f0f 1px, transparent 2px);
+            background-size: 15px 20px;
+        }
+
+        /* Specific Buildings */
+        .b1 { width: 15%; height: 40%; border-top: 2px solid #f0f; border-right: 1px solid #f0f; opacity: 0.8;}
+        .b2 { width: 20%; height: 70%; border-top: 2px solid #0ff; border-left: 1px solid #0ff; opacity: 0.9;}
+        .b3 { width: 12%; height: 90%; border-top: 2px solid #ff00ff; box-shadow: 0 0 20px rgba(255, 0, 255, 0.2); z-index: 4;}
+        .b4 { width: 25%; height: 55%; border-top: 2px solid #00ffff; border-right: 1px solid #0ff; opacity: 0.8;}
+        .b5 { width: 18%; height: 35%; border-top: 2px solid #fcee0a; border-left: 1px solid #fcee0a;}
+
+        /* Neon Antennas */
+        .b3::after, .b2::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            width: 2px;
+            height: 30px;
+            background: #f0f;
+            box-shadow: 0 0 5px #f0f;
+        }
+        .b2::after { background: #0ff; box-shadow: 0 0 5px #0ff; height: 50px; top: -50px; }
+
+        /* --- THE FLOOR GRID --- */
+        .grid-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 25%;
+            perspective: 600px;
+            z-index: 4;
+            overflow: hidden;
+        }
+
+        .grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            bottom: -50%;
+            left: -50%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.4) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.4) 1px, transparent 1px);
+            background-size: 30px 30px;
+            transform: rotateX(75deg);
+            animation: moveGrid 3s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            from { transform: rotateX(75deg) translateY(0); }
+            to { transform: rotateX(75deg) translateY(30px); }
+        }
+
+        /* --- HOVERING VEHICLE --- */
+        .hover-car {
+            position: absolute;
+            width: 40px;
+            height: 8px;
+            background: #222;
+            border-radius: 10px;
+            z-index: 5;
+            top: 40%;
+            left: -50px;
+            box-shadow: inset 0 0 5px #fff;
+            animation: flyBy 9s ease-in-out infinite;
+        }
+
+        /* Glowing Exhaust */
+        .hover-car::after {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 2px;
+            width: 15px;
+            height: 4px;
+            background: #0ff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+        }
+
+        .hover-car::before {
+            content: '';
+            position: absolute;
+            right: 5px;
+            top: 2px;
+            width: 4px;
+            height: 4px;
+            background: #f0f;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #f0f;
+        }
+
+        @keyframes flyBy {
+            0% { transform: translate(-50px, 0) scale(0.8); }
+            30% { transform: translate(40vw, -30px) scale(1); }
+            70% { transform: translate(70vw, 10px) scale(1.2); }
+            100% { transform: translate(120vw, -20px) scale(0.8); }
+        }
+
+        /* --- FOREGROUND UI / STORY HOOK --- */
+        .ui-panel {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(5, 5, 10, 0.85);
+            border: 1px solid #0ff;
+            border-radius: 4px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.15), 
+                        inset 0 0 15px rgba(255, 0, 255, 0.1);
+            backdrop-filter: blur(4px);
+        }
+
+        .title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-shadow: 2px 0px 0px #0ff, -2px 0px 0px #f0f;
+            animation: glitch 3s infinite;
+        }
+
+        .subtitle {
+            color: #fcee0a;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(252, 238, 10, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .story-text {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #ccc;
+            margin-bottom: 30px;
+            text-align: left;
+            border-left: 2px solid #f0f;
+            padding-left: 10px;
+        }
+
+        .btn-enter {
+            display: inline-block;
+            background: transparent;
+            color: #0ff;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 12px 30px;
+            border: 1px solid #0ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(0, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .btn-enter:active, .btn-enter:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 20px #0ff, inset 0 0 20px #0ff;
+        }
+
+        @keyframes glitch {
+            0%, 100% { text-shadow: 2px 0px 0px #0ff, -2px 0px 0px #f0f; }
+            92% { text-shadow: 2px 0px 0px #0ff, -2px 0px 0px #f0f; }
+            94% { text-shadow: -2px 2px 0px #0ff, 2px -2px 0px #f0f; }
+            96% { text-shadow: 2px -2px 0px #0ff, -2px 2px 0px #f0f; color: #fcee0a;}
+            98% { text-shadow: -2px 0px 0px #0ff, 2px 0px 0px #f0f; color: #fff;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="sky"></div>
+    <div class="particles"></div>
+
+    <!-- Animated Hover Vehicle -->
+    <div class="hover-car"></div>
+
+    <!-- Background Cityscape -->
+    <div class="cityscape">
+        <div class="building b1 windows-cyan"></div>
+        <div class="building b2 windows-magenta"></div>
+        <div class="building b3"></div>
+        <div class="building b4 windows-cyan"></div>
+        <div class="building b5 windows-magenta"></div>
+    </div>
+
+    <!-- Perspective Floor Grid -->
+    <div class="grid-container">
+        <div class="grid"></div>
+    </div>
+
+    <!-- Foreground Story UI Panel -->
+    <div class="ui-panel">
+        <div class="title">NEO-TOKYO 2184</div>
+        <div class="subtitle">System Override: Active</div>
+        
+        <div class="story-text">
+            > CONNECTION ESTABLISHED.<br>
+            > The neon glow of Sector 7 hides the syndicate's darkest secrets. You have the extracted data-drive. Now, you just need to survive the night.
+        </div>
+
+        <a href="#" class="btn-enter" onclick="alert('Animation/Story sequence would trigger here!'); return false;">[ Initiate Run ]
+        </a>
+    </div>
+
+</body>
+</html>
